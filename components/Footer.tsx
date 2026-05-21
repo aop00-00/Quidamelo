@@ -116,7 +116,7 @@ const Footer: React.FC = () => {
                         <span>© 2024 Quidamelo. Todos los derechos reservados.</span>
                         <span className="hidden sm:inline">|</span>
                         <span className="text-xs text-gray-600 mt-1 sm:mt-0">
-                            desarrollado por <a href="https://www.blinkstudio.dev/" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-primary transition-colors">Blink Studio</a>
+                            desarrollado por: <a href="https://www.bivia.mx/" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-primary transition-colors">BIVIA</a>
                         </span>
                     </p>
                     <div className="flex items-center gap-6">
