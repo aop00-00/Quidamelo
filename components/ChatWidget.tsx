@@ -34,10 +34,10 @@ export const ChatWidget: React.FC = () => {
     // Add user selection
     const userMsg: Message = { id: Date.now(), type: 'user', text: action.label };
     setMessages(prev => [...prev, userMsg]);
-    
+
     // Simulate thinking
     setIsTyping(true);
-    
+
     setTimeout(() => {
       setIsTyping(false);
       const botMsg: Message = { id: Date.now() + 1, type: 'bot', text: action.text };
@@ -48,10 +48,9 @@ export const ChatWidget: React.FC = () => {
   return (
     <>
       {/* Chat Window */}
-      <div 
-        className={`fixed bottom-24 right-6 w-[350px] max-w-[calc(100vw-3rem)] bg-white dark:bg-[#1a212e] rounded-2xl shadow-2xl border border-gray-100 dark:border-white/10 overflow-hidden transition-all duration-300 transform origin-bottom-right z-50 flex flex-col ${
-          isOpen ? 'scale-100 opacity-100 translate-y-0' : 'scale-95 opacity-0 translate-y-10 pointer-events-none'
-        }`}
+      <div
+        className={`fixed bottom-24 right-6 w-[350px] max-w-[calc(100vw-3rem)] bg-white dark:bg-[#1a212e] rounded-2xl shadow-2xl border border-gray-100 dark:border-white/10 overflow-hidden transition-all duration-300 transform origin-bottom-right z-50 flex flex-col ${isOpen ? 'scale-100 opacity-100 translate-y-0' : 'scale-95 opacity-0 translate-y-10 pointer-events-none'
+          }`}
         style={{ height: '500px' }}
       >
         {/* Header */}
@@ -78,18 +77,17 @@ export const ChatWidget: React.FC = () => {
         <div className="flex-grow p-4 overflow-y-auto bg-gray-50 dark:bg-[#151b24] space-y-4">
           {messages.map((msg) => (
             <div key={msg.id} className={`flex ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}>
-              <div 
-                className={`max-w-[80%] p-3 rounded-2xl text-sm leading-relaxed shadow-sm ${
-                  msg.type === 'user' 
-                    ? 'bg-primary text-white rounded-br-none' 
-                    : 'bg-white dark:bg-[#252d3d] text-gray-700 dark:text-gray-200 rounded-bl-none border border-gray-100 dark:border-white/5'
-                }`}
+              <div
+                className={`max-w-[80%] p-3 rounded-2xl text-sm leading-relaxed shadow-sm ${msg.type === 'user'
+                  ? 'bg-primary text-white rounded-br-none'
+                  : 'bg-white dark:bg-[#252d3d] text-gray-700 dark:text-gray-200 rounded-bl-none border border-gray-100 dark:border-white/5'
+                  }`}
               >
                 {msg.text}
               </div>
             </div>
           ))}
-          
+
           {isTyping && (
             <div className="flex justify-start">
               <div className="bg-white dark:bg-[#252d3d] p-3 rounded-2xl rounded-bl-none border border-gray-100 dark:border-white/5 flex gap-1 items-center h-10 w-16 justify-center">
@@ -116,26 +114,26 @@ export const ChatWidget: React.FC = () => {
               </button>
             ))}
           </div>
-          
+
           <div className="mt-3 relative">
-             <input 
-                type="text" 
-                placeholder="Escribe tu duda..." 
-                className="w-full pl-4 pr-10 py-2.5 bg-gray-100 dark:bg-black/20 border-0 rounded-full text-sm focus:ring-2 focus:ring-primary/20 text-text-main dark:text-white"
-                onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
-                        // Simple fallback for custom input
-                        handleQuickAction({ 
-                            label: (e.target as HTMLInputElement).value, 
-                            text: "Gracias por tu mensaje. Un asesor humano revisará tu consulta y te contactará pronto." 
-                        });
-                        (e.target as HTMLInputElement).value = '';
-                    }
-                }}
-             />
-             <button className="absolute right-2 top-1.5 w-7 h-7 bg-primary text-white rounded-full flex items-center justify-center shadow-sm hover:scale-105 transition-transform">
-                <Icon name="send" className="text-sm ml-0.5" />
-             </button>
+            <input
+              type="text"
+              placeholder="Escribe tu duda..."
+              className="w-full pl-4 pr-10 py-2.5 bg-gray-100 dark:bg-black/20 border-0 rounded-full text-sm focus:ring-2 focus:ring-primary/20 text-text-main dark:text-white"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  // Simple fallback for custom input
+                  handleQuickAction({
+                    label: (e.target as HTMLInputElement).value,
+                    text: "Gracias por tu mensaje. Un asesor humano revisará tu consulta y te contactará pronto."
+                  });
+                  (e.target as HTMLInputElement).value = '';
+                }
+              }}
+            />
+            <button className="absolute right-2 top-1.5 w-7 h-7 bg-primary text-white rounded-full flex items-center justify-center shadow-sm hover:scale-105 transition-transform">
+              <Icon name="send" className="text-sm ml-0.5" />
+            </button>
           </div>
         </div>
       </div>
@@ -143,21 +141,20 @@ export const ChatWidget: React.FC = () => {
       {/* Floating Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`fixed bottom-6 right-6 w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 z-50 group ${
-          isOpen ? 'bg-gray-800 rotate-90' : 'bg-primary hover:bg-primary-hover hover:-translate-y-1'
-        }`}
+        className={`fixed bottom-6 right-6 w-14 h-14 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 z-50 group ${isOpen ? 'bg-gray-800 rotate-90' : 'bg-primary hover:bg-primary-hover hover:-translate-y-1'
+          }`}
       >
-        <Icon 
-          name={isOpen ? 'close' : 'smart_toy'} 
-          className="text-white text-2xl transition-transform" 
+        <Icon
+          name={isOpen ? 'close' : 'smart_toy'}
+          className="text-white text-2xl transition-transform"
           filled={!isOpen}
         />
-        
+
         {/* Notification Badge */}
         {!isOpen && (
           <span className="absolute top-0 right-0 w-4 h-4 bg-red-500 rounded-full border-2 border-white dark:border-background-dark animate-pulse"></span>
         )}
-        
+
         {/* Tooltip */}
         {!isOpen && (
           <div className="absolute right-full mr-4 bg-white dark:bg-card-dark px-4 py-2 rounded-xl shadow-lg border border-gray-100 dark:border-white/5 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">

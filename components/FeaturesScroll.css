@@ -1,0 +1,141 @@
+/* FeaturesScroll.css */
+.scroll-section {
+  width: 100vw;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background-color: transparent;
+  /* inherits from parent */
+}
+
+.scroll-wrapper {
+  display: flex;
+  width: max-content;
+  padding-left: 10vw;
+  padding-right: 20vw;
+  /* padding to ensure we scroll past the last element */
+  gap: 2.5rem;
+}
+
+@media (max-width: 768px) {
+  .scroll-wrapper {
+    padding-right: 80vw;
+    gap: 1.5rem;
+  }
+}
+
+.feature-card {
+  width: 85vw;
+  /* Adjust width relative to screen size on mobile */
+  max-width: 380px;
+  /* Keep max width for desktop */
+  flex-shrink: 0;
+  padding: 3rem 2.5rem;
+  border-radius: 1.5rem;
+
+  /* Glassmorphism style */
+  background: rgba(15, 15, 15, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 16px 48px 0 rgba(0, 0, 0, 0.5);
+}
+
+.icon-3d-wrapper {
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 120px;
+  height: 120px;
+}
+
+.icon-3d {
+  font-size: 5rem;
+  filter: drop-shadow(0 15px 15px rgba(0, 0, 0, 0.5));
+  line-height: 1;
+}
+
+.feature-card h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+  color: #ffffff;
+}
+
+.card-description {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #9ca3af;
+  margin: 0;
+  flex-grow: 1;
+  /* Pushes the buttons to the bottom if cards vary in height */
+}
+
+.card-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.btn-outline {
+  padding: 0.8rem 1rem;
+  border-radius: 0.8rem;
+  background-color: transparent;
+  border: 1px solid #404040;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1;
+  text-align: center;
+}
+
+.btn-outline:hover {
+  background-color: #2a2a2a;
+  border-color: #555555;
+}
+
+.btn-solid {
+  padding: 0.8rem 1rem;
+  border-radius: 0.8rem;
+  background-color: #eeeeee;
+  color: #111827;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  flex: 1;
+}
+
+.btn-solid:hover {
+  background-color: #ffffff;
+  transform: scale(1.02);
+}
+
+.btn-icon {
+  font-size: 1.1rem;
+}

@@ -15,14 +15,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onAdminLogin, onB
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    
+
     // Simulate check for admin email
     if (email.toLowerCase().includes('admin')) {
-         setTimeout(() => {
-            setLoading(false);
-            onAdminLogin();
-          }, 1500);
-         return;
+      setTimeout(() => {
+        setLoading(false);
+        onAdminLogin();
+      }, 1500);
+      return;
     }
 
     // Simulate standard network request
@@ -41,22 +41,22 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onAdminLogin, onB
       </div>
 
       <div className="w-full max-w-md bg-white dark:bg-[#1a212e] rounded-3xl shadow-2xl border border-gray-100 dark:border-white/5 overflow-hidden relative z-10">
-        
+
         {/* Header */}
         <div className="px-8 pt-8 pb-6">
-          <button 
+          <button
             type="button"
             onClick={onBack}
             className="flex items-center gap-2 text-sm text-gray-500 hover:text-primary transition-colors mb-6"
           >
             <Icon name="arrow_back" className="text-lg" /> Volver al inicio
           </button>
-          
+
           <div className="flex items-center gap-3 mb-2">
-             <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
-                <Icon name="warehouse" filled />
-             </div>
-             <h1 className="text-2xl font-black text-text-main dark:text-white">Bienvenido</h1>
+            <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+              <Icon name="warehouse" filled />
+            </div>
+            <h1 className="text-2xl font-black text-text-main dark:text-white">Bienvenido</h1>
           </div>
           <p className="text-gray-500 dark:text-gray-400">Ingresa a tu panel de control de Quidamelo.</p>
         </div>
@@ -67,8 +67,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onAdminLogin, onB
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-gray-700 dark:text-gray-300 ml-1">Usuario</label>
               <div className="relative">
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -81,12 +81,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onAdminLogin, onB
 
             <div className="space-y-1.5">
               <div className="flex justify-between items-center ml-1">
-                 <label className="text-xs font-bold text-gray-700 dark:text-gray-300">Contraseña (Opcional)</label>
-                 <a href="#" className="text-xs text-primary hover:underline">¿Olvidaste tu contraseña?</a>
+                <label className="text-xs font-bold text-gray-700 dark:text-gray-300">Contraseña (Opcional)</label>
+                <a href="#" className="text-xs text-primary hover:underline">¿Olvidaste tu contraseña?</a>
               </div>
               <div className="relative">
-                <input 
-                  type="password" 
+                <input
+                  type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
@@ -96,20 +96,20 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onAdminLogin, onB
               </div>
             </div>
 
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               disabled={loading}
               className="mt-2 w-full bg-primary hover:bg-primary-hover text-white font-bold py-4 px-6 rounded-xl shadow-xl shadow-primary/20 transition-all transform hover:-translate-y-1 hover:shadow-primary/30 active:translate-y-0 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <>
-                   <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-                   Ingresando...
+                  <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                  Ingresando...
                 </>
               ) : (
                 <>
-                   <span>Ingresar</span>
-                   <Icon name="login" className="text-lg" />
+                  <span>Ingresar</span>
+                  <Icon name="login" className="text-lg" />
                 </>
               )}
             </button>
@@ -119,13 +119,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onAdminLogin, onB
             <p className="text-xs text-gray-500">
               ¿Aún no tienes una bodega? <a href="#" onClick={(e) => { e.preventDefault(); onBack(); }} className="text-primary font-bold hover:underline">Cotizar ahora</a>
             </p>
-            
-            <button 
-                type="button"
-                onClick={onAdminLogin}
-                className="text-xs uppercase font-bold text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors flex items-center gap-2 p-2 cursor-pointer z-50"
+
+            <button
+              type="button"
+              onClick={onAdminLogin}
+              className="text-xs uppercase font-bold text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors flex items-center gap-2 p-2 cursor-pointer z-50"
             >
-                <Icon name="shield" className="text-sm" /> Portal Administrativo
+              <Icon name="shield" className="text-sm" /> Portal Administrativo
             </button>
           </div>
         </div>
